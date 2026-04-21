@@ -11,24 +11,27 @@ class ExpenseItem extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
       child: Card(
-        child: Column(
-          children: [
-            Text(expense.title),
-            SizedBox(height: 4),
-            Row(
-              children: [
-                Text('\$${expense.amount.toStringAsFixed(2)}'),
-                Spacer(),
-                Row(
-                  children: [
-                    Icon(categoryIcons[expense.category]),
-                    SizedBox(width: 8),
-                    Text(expense.formattedDate),
-                  ],
-                ),
-              ],
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              Text(expense.title),
+              SizedBox(height: 4),
+              Row(
+                children: [
+                  Text('\$${expense.amount.toStringAsFixed(2)}'),
+                  Spacer(),
+                  Row(
+                    children: [
+                      Icon(categoryIcons[expense.category]),
+                      SizedBox(width: 8),
+                      Text(expense.formattedDate),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
