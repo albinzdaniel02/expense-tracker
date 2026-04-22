@@ -13,7 +13,8 @@ class NewExpense extends StatefulWidget {
 class _NewExpenseState extends State<NewExpense> {
   final _titleController = TextEditingController();
   final _amountController = TextEditingController();
-  DateTime? selectedDate;
+  DateTime? _selectedDate;
+  Category _selectedCategory = Category.leisure;
 
   void _presentDatePicker() async {
     final now = DateTime.now();
@@ -25,7 +26,7 @@ class _NewExpenseState extends State<NewExpense> {
       lastDate: now,
     );
     setState(() {
-      selectedDate = pickedDate;
+      _selectedDate = pickedDate;
     });
   }
 
@@ -41,7 +42,15 @@ class _NewExpenseState extends State<NewExpense> {
     return Padding(
       padding: EdgeInsetsGeometry.all(20),
       child: Column(
-        children: [Text('Add a new expense',style: TextStyle(fontSize: 28, color: Color.fromARGB(100, 12, 45, 28)),),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Add a new expense',
+            style: TextStyle(
+              fontSize: 26,
+              color: Color.fromARGB(99, 14, 166, 87),
+            ),
+          ),
           TextField(
             controller: _titleController,
             maxLength: 50,
@@ -66,9 +75,9 @@ class _NewExpenseState extends State<NewExpense> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      selectedDate == null
+                      _selectedDate == null
                           ? 'No date selected'
-                          : formatter.format(selectedDate!),
+                          : formatter.format(_selectedDate!),
                     ),
                     IconButton(
                       onPressed: _presentDatePicker,
@@ -82,6 +91,27 @@ class _NewExpenseState extends State<NewExpense> {
           SizedBox(height: 20),
           Row(
             children: [
+              DropdownButton(
+                value: _selectedCategory,
+                padding: EdgeInsets.symmetric(horizontal: 10),
+                items: Category.values
+                    .map(
+                      (category) => DropdownMenuItem(
+                        value: category,
+                        child: Text(category.name.toUpperCase()),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (value) {
+                  setState(() {
+                    if (value == null) {
+                      return;
+                    }
+                    _selectedCategory = value;
+                  });
+                },
+              ),
+              Spacer(),
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
